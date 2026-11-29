@@ -361,12 +361,45 @@ document.addEventListener("DOMContentLoaded", function () {
                 (task.is_active ? "ACTIVE" : "INACTIVE");
 
             card.appendChild(title);
-            card.appendChild(description);
-            card.appendChild(category);
-            card.appendChild(reward);
-            card.appendChild(status);
+card.appendChild(description);
+card.appendChild(category);
+card.appendChild(reward);
+card.appendChild(status);
 
-            adminTaskList.appendChild(card);
+// ACTIVATE / DEACTIVATE BUTTON
+
+const toggleButton = document.createElement("button");
+
+toggleButton.textContent = task.is_active
+    ? "Deactivate Task"
+    : "Activate Task";
+
+toggleButton.addEventListener("click", async function () {
+
+    toggleButton.disabled = true;
+
+    const { error } = await supabaseClient
+        .from("tasks")
+        .update({
+            is_active: !task.is_active
+        })
+        .eq("id", task.id);
+
+    if (error) {
+
+        alert("Unable to update task: " + error.message);
+        toggleButton.disabled = false;
+        return;
+
+    }
+
+    await loadAdminTasks();
+
+});
+
+card.appendChild(toggleButton);
+
+adminTaskList.appendChild(card);
 
         });
     }
