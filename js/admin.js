@@ -288,21 +288,182 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
     }
+        // ==========================================
+    // 6. TASK MANAGEMENT
+    // ==========================================
 
+    const createTaskForm =
+        document.getElementById("create-task-form");
+
+    const createTaskMessage =
+        document.getElementById("create-task-message");
+
+    const adminTaskList =
+        document.getElementById("admin-task-list");
+
+
+    // LOAD ALL TASKS
+
+    async function loadAdminTasks() {
+
+        if (!adminTaskList) return;
+
+        adminTaskList.textContent = "Loading tasks...";
+
+        const { data: tasks, error } = await supabaseClient
+            .from("tasks")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+
+            console.error("Task loading error:", error);
+
+            adminTaskList.textContent =
+                "Unable to load tasks.";
+
+            return;
+        }
+
+        adminTaskList.replaceChildren();
+
+        if (!tasks || tasks.length === 0) {
+
+            adminTaskList.textContent =
+                "No tasks have been created yet.";
+
+            return;
+        }
+
+        tasks.forEach(function (task) {
+
+            const card = document.createElement("div");
+            card.className = "admin-submission-card";
+
+            const title = document.createElement("h3");
+            title.textContent = task.title;
+
+            const description = document.createElement("p");
+            description.textContent = task.description;
+
+            const category = document.createElement("p");
+            category.textContent =
+                "Category: " + task.category;
+
+            const reward = document.createElement("p");
+            reward.textContent =
+                "Reward: KSh " +
+                Number(task.reward_amount).toFixed(2);
+
+            const status = document.createElement("p");
+            status.textContent =
+                "Status: " +
+                (task.is_active ? "ACTIVE" : "INACTIVE");
+
+            card.appendChild(title);
+            card.appendChild(description);
+            card.appendChild(category);
+            card.appendChild(reward);
+            card.appendChild(status);
+
+            adminTaskList.appendChild(card);
+
+        });
+    }
+
+
+    // CREATE NEW TASK
+
+    if (createTaskForm) {
+
+        createTaskForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const title =
+                document.getElementById("task-title").value.trim();
+
+            const description =
+                document.getElementById("task-description").value.trim();
+
+            const instructions =
+                document.getElementById("task-instructions").value.trim();
+
+            const category =
+                document.getElementById("task-category").value;
+
+            const reward =
+                Number(document.getElementById("task-reward").value);
+
+            if (
+                !title ||
+                !description ||
+                !instructions ||
+                !Number.isFinite(reward) ||
+                reward < 0
+            ) {
+
+                createTaskMessage.textContent =
+                    "Please enter valid task details.";
+
+                return;
+            }
+
+            const submitButton =
+                createTaskForm.querySelector('button[type="submit"]');
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Creating Task...";
+
+            const { error } = await supabaseClient
+                .from("tasks")
+                .insert({
+                    title: title,
+                    description: description,
+                    instructions: instructions,
+                    category: category,
+                    reward_amount: reward,
+                    is_active: true
+                });
+
+            if (error) {
+
+                console.error("Task creation error:", error);
+
+                createTaskMessage.textContent =
+                    "Task creation failed: " + error.message;
+
+            } else {
+
+                createTaskMessage.textContent =
+                    "Task created successfully!";
+
+                createTaskForm.reset();
+
+                await loadAdminTasks();
+
+            }
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Create Task";
+
+        });
+    }
     // ==========================================
     // 6. START ADMIN DASHBOARD
     // ==========================================
 
     async function startAdminDashboard() {
 
-        const isAdmin = await checkAdminAccess();
+    const isAdmin = await checkAdminAccess();
 
-        if (!isAdmin) {
-            return;
-        }
-
-        loadSubmissions();
+    if (!isAdmin) {
+        return;
     }
+
+    loadSubmissions();
+    loadAdminTasks();
+}
 
     startAdminDashboard();
 
