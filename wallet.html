@@ -11,15 +11,15 @@
 <body>
 
     <header class="navbar">
-    <a href="dashboard.html" class="logo">Earnova.</a>
+        <a href="dashboard.html" class="logo">Earnova.</a>
 
-    <nav>
-        <a href="dashboard.html">Home</a>
-        <a href="tasks.html">Tasks</a>
-        <a href="referrals.html">Referrals</a>
-        <a href="#" id="logout-link">Logout</a>
-    </nav>
-</header>
+        <nav>
+            <a href="dashboard.html">Home</a>
+            <a href="tasks.html">Tasks</a>
+            <a href="referrals.html">Referrals</a>
+            <a href="#" id="logout-link">Logout</a>
+        </nav>
+    </header>
 
     <main class="wallet-page">
 
@@ -30,7 +30,7 @@
 
         <section class="wallet-balance">
             <p>Available Balance</p>
-            <h2>KSh 0.00</h2>
+            <h2 id="wallet-balance">Loading...</h2>
             <span>Your current available funds</span>
         </section>
 
@@ -38,26 +38,29 @@
 
             <div class="wallet-card">
                 <h3>Total Earnings</h3>
-                <h2>KSh 0.00</h2>
+                <h2 id="total-earnings">Loading...</h2>
             </div>
 
             <div class="wallet-card">
                 <h3>Pending Rewards</h3>
-                <h2>KSh 0.00</h2>
+                <h2 id="pending-rewards">Loading...</h2>
             </div>
 
             <div class="wallet-card">
                 <h3>Total Withdrawals</h3>
-                <h2>KSh 0.00</h2>
+                <h2 id="total-withdrawals">Loading...</h2>
             </div>
 
         </section>
 
         <section class="wallet-history">
+
             <h2>Transaction History</h2>
 
-            <p>No transactions yet.</p>
-            <p>Your wallet activities will appear here.</p>
+            <div id="wallet-transactions">
+                <p>Loading transactions...</p>
+            </div>
+
         </section>
 
         <p class="wallet-notice">
@@ -71,8 +74,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script src="js/script.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>
