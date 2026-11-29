@@ -143,9 +143,10 @@ document.addEventListener("DOMContentLoaded", function () {
                         emailRedirectTo: "https://merk-art.github.io/earnova/",
 
                         data: {
-                            full_name: fullname,
-                            phone: phone
-                        }
+    full_name: fullname,
+    phone: phone,
+    referral_code: document.getElementById("referral").value.trim().toUpperCase()
+}
                     }
 
                 });
