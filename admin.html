@@ -47,7 +47,80 @@
                 <p id="rejected-submissions">Loading...</p>
             </div>
         </section>
+        <!-- ======================================
+     TASK MANAGEMENT
+====================================== -->
 
+<section class="admin-task-management">
+
+    <h2>Manage Tasks</h2>
+    <p>Create and manage tasks available to Earnova members.</p>
+
+    <div class="admin-task-form">
+
+        <h3>Create New Task</h3>
+
+        <form id="create-task-form">
+
+            <label for="task-title">Task Title</label>
+            <input
+                type="text"
+                id="task-title"
+                required
+                placeholder="Enter task title"
+            >
+
+            <label for="task-description">Description</label>
+            <textarea
+                id="task-description"
+                required
+                placeholder="Describe the task"
+            ></textarea>
+
+            <label for="task-instructions">Instructions</label>
+            <textarea
+                id="task-instructions"
+                required
+                placeholder="Explain how members should complete the task"
+            ></textarea>
+
+            <label for="task-category">Category</label>
+            <select id="task-category" required>
+                <option value="surveys">Surveys</option>
+                <option value="research">Research</option>
+                <option value="data_entry">Data Entry</option>
+                <option value="writing">Writing</option>
+                <option value="trivia">Trivia</option>
+                <option value="blogging">Blogging</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="task-reward">Reward (KSh)</label>
+            <input
+                type="number"
+                id="task-reward"
+                min="0"
+                step="0.01"
+                required
+                placeholder="Enter reward amount"
+            >
+
+            <button type="submit">Create Task</button>
+
+            <p id="create-task-message"></p>
+
+        </form>
+
+    </div>
+
+    <div class="admin-task-list">
+        <h3>Existing Tasks</h3>
+        <div id="admin-task-list">
+            Loading tasks...
+        </div>
+    </div>
+
+</section>
         <section class="admin-submissions">
             <h2>Task Submissions</h2>
             <p>Review the work submitted by Earnova members.</p>
