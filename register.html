@@ -157,6 +157,17 @@
 
 <!-- MAIN JAVASCRIPT -->
 <script src="js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const params = new URLSearchParams(window.location.search);
+    const referralCode = params.get("ref");
+    const referralInput = document.getElementById("referral");
+
+    if (referralCode && referralInput) {
+        referralInput.value = referralCode.trim().toUpperCase();
+    }
+});
+</script>
 
 </body>
 </html>
