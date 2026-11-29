@@ -365,7 +365,101 @@ card.appendChild(description);
 card.appendChild(category);
 card.appendChild(reward);
 card.appendChild(status);
+// EDIT TASK BUTTON
 
+const editButton = document.createElement("button");
+
+editButton.textContent = "Edit Task";
+
+editButton.style.background = "#f0a500";
+editButton.style.marginRight = "10px";
+
+editButton.addEventListener("click", async function () {
+
+    const newTitle = prompt("Enter task title:", task.title);
+
+    if (newTitle === null) return;
+
+    const newDescription = prompt(
+        "Enter task description:",
+        task.description
+    );
+
+    if (newDescription === null) return;
+
+    const newInstructions = prompt(
+        "Enter task instructions:",
+        task.instructions
+    );
+
+    if (newInstructions === null) return;
+
+    const newCategory = prompt(
+        "Enter category (surveys, research, data_entry, writing, trivia, blogging, other):",
+        task.category
+    );
+
+    if (newCategory === null) return;
+
+    const newRewardText = prompt(
+        "Enter reward amount in KSh:",
+        task.reward_amount
+    );
+
+    if (newRewardText === null) return;
+
+    const newReward = Number(newRewardText);
+
+    const allowedCategories = [
+        "surveys",
+        "research",
+        "data_entry",
+        "writing",
+        "trivia",
+        "blogging",
+        "other"
+    ];
+
+    if (
+        !newTitle.trim() ||
+        !newDescription.trim() ||
+        !newInstructions.trim() ||
+        !allowedCategories.includes(newCategory.trim()) ||
+        newRewardText.trim() === "" ||
+        !Number.isFinite(newReward) ||
+        newReward < 0
+    ) {
+
+        alert("Please enter valid task details.");
+        return;
+
+    }
+
+    const { error } = await supabaseClient
+        .from("tasks")
+        .update({
+            title: newTitle.trim(),
+            description: newDescription.trim(),
+            instructions: newInstructions.trim(),
+            category: newCategory.trim(),
+            reward_amount: newReward
+        })
+        .eq("id", task.id);
+
+    if (error) {
+
+        alert("Task update failed: " + error.message);
+        return;
+
+    }
+
+    alert("Task updated successfully!");
+
+    await loadAdminTasks();
+
+});
+
+card.appendChild(editButton);
 // ACTIVATE / DEACTIVATE BUTTON
 
 const toggleButton = document.createElement("button");
