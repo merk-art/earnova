@@ -236,15 +236,14 @@ document.addEventListener("DOMContentLoaded", function () {
         approveButton.disabled = true;
         rejectButton.disabled = true;
 
-        const { error } = await supabaseClient
-            .from("task_submissions")
-            .update({
-                status: newStatus,
-                review_notes: reviewNotes.trim() || null,
-                reviewed_at: new Date().toISOString()
-            })
-            .eq("id", submissionId)
-            .eq("status", "pending");
+       const { error } = await supabaseClient.rpc(
+    "admin_review_submission",
+    {
+        p_submission_id: submissionId,
+        p_decision: newStatus,
+        p_review_notes: reviewNotes.trim()
+    }
+);
 
         if (error) {
 
