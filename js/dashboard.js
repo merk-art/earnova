@@ -14,6 +14,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const completedElement =
         document.getElementById("dashboard-completed");
 
+    const referralsElement =
+        document.getElementById("dashboard-referrals");
+
 
     function formatMoney(amount) {
         return "KSh " + Number(amount).toFixed(2);
@@ -88,6 +91,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
             completedElement.textContent = count || 0;
 
+
+            // COUNT REFERRALS
+
+            const { count: referralCount, error: referralError } =
+                await supabaseClient
+                    .from("referrals")
+                    .select("id", { count: "exact", head: true })
+                    .eq("referrer_id", userId);
+
+            if (referralError) throw referralError;
+
+            referralsElement.textContent = referralCount || 0;
+
+
         } catch (error) {
 
             console.error("Dashboard loading error:", error);
@@ -95,6 +112,7 @@ document.addEventListener("DOMContentLoaded", function () {
             balanceElement.textContent = "Unavailable";
             earningsElement.textContent = "Unavailable";
             completedElement.textContent = "Unavailable";
+            referralsElement.textContent = "Unavailable";
 
         }
 
