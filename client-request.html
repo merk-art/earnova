@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Task Request | Earnova</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Earnova Client Portal</h1>
+        <nav>
+            <a href="client-dashboard.html">Dashboard</a>
+            <a href="client-register.html">Business Profile</a>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h2>Submit a New Task Request</h2>
+        <p>Tell us about the work you need done.</p>
+
+        <form id="client-request-form">
+
+            <label for="task-title">Task Title</label>
+            <input
+                type="text"
+                id="task-title"
+                placeholder="e.g. Product data entry"
+                required
+            >
+
+            <label for="task-description">Task Description</label>
+            <textarea
+                id="task-description"
+                rows="5"
+                placeholder="Explain exactly what needs to be done..."
+                required
+            ></textarea>
+
+            <label for="task-category">Task Category</label>
+            <select id="task-category" required>
+                <option value="">Select a category</option>
+                <option value="data_entry">Data Entry</option>
+                <option value="research">Research</option>
+                <option value="writing">Writing</option>
+                <option value="surveys">Surveys</option>
+                <option value="image_annotation">Image Annotation</option>
+                <option value="transcription">Transcription</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="task-budget">Proposed Budget (KSh)</label>
+            <input
+                type="number"
+                id="task-budget"
+                min="1"
+                step="0.01"
+                placeholder="e.g. 5000"
+                required
+            >
+
+            <label for="task-deadline">Requested Deadline</label>
+            <input
+                type="date"
+                id="task-deadline"
+            >
+
+            <button type="submit">Submit Task Request</button>
+
+            <p id="request-message"></p>
+
+        </form>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/client-request.js"></script>
+
+</body>
+</html>
