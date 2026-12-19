@@ -1,5 +1,5 @@
 
-// EARNOVA - CLIENT REGISTRATION
+// EARNOVA - CLIENT ACCOUNT REGISTRATION
 
 const form = document.getElementById("client-register-form");
 const message = document.getElementById("client-message");
@@ -7,47 +7,104 @@ const message = document.getElementById("client-message");
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    message.textContent = "Registering your business...";
+    const submitButton = form.querySelector('button[type="submit"]');
 
-    // Check the logged-in user
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
-
-    if (userError || !user) {
-        message.textContent = "Please log in to your Earnova account first.";
-        return;
-    }
+    // Collect account details
+    const email = document.getElementById("account-email").value.trim();
+    const password = document.getElementById("account-password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
 
     // Collect business details
-    const businessDetails = {
-        user_id: user.id,
-        business_name: document.getElementById("business-name").value.trim(),
-        contact_name: document.getElementById("contact-name").value.trim(),
-        business_email: document.getElementById("business-email").value.trim(),
-        business_phone: document.getElementById("business-phone").value.trim(),
-        business_description: document.getElementById("business-description").value.trim()
-    };
+    const businessName = document.getElementById("business-name").value.trim();
+    const contactName = document.getElementById("contact-name").value.trim();
+    const businessEmail = document.getElementById("business-email").value.trim();
+    const businessPhone = document.getElementById("business-phone").value.trim();
+    const businessDescription =
+        document.getElementById("business-description").value.trim();
 
-    // Save details in Supabase
-    const { error } = await supabaseClient
-        .from("client_profiles")
-        .insert([businessDetails]);
-
-    if (error) {
-        console.error(error);
-        message.textContent = error.code === "23505"
-            ? "You already have a client profile."
-            : "Registration failed: " + error.message;
+    // Validate passwords
+    if (password !== confirmPassword) {
+        message.textContent = "Your passwords do not match.";
         return;
     }
 
-    message.textContent = "Registration successful! Redirecting...";
+    if (password.length < 8) {
+        message.textContent = "Password must contain at least 8 characters.";
+        return;
+    }
 
-form.reset();
+    if (!businessName || !contactName) {
+        message.textContent = "Please complete your business details.";
+        return;
+    }
 
-// Redirect to client dashboard after 2 seconds
-setTimeout(function () {
-    window.location.href = "client-dashboard.html";
-}, 2000);
+    submitButton.disabled = true;
+    submitButton.textContent = "Creating Account...";
+    message.textContent = "Please wait...";
 
+    try {
+
+        // Create the client authentication account
+        const { data, error } = await supabaseClient.auth.signUp({
+
+            email: email,
+            password: password,
+
+            options: {
+                emailRedirectTo: "https://merk-art.github.io/earnova/",
+
+                data: {
+                    full_name: contactName,
+                    phone: businessPhone,
+                    account_role: "client",
+                    business_name: businessName,
+                    business_email: businessEmail,
+                    business_phone: businessPhone,
+                    business_description: businessDescription
+                }
+            }
+
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        message.textContent = "Client account created successfully!";
+
+        form.reset();
+
+        if (data.session) {
+
+            message.textContent =
+                "Registration successful! Redirecting to your dashboard...";
+
+            setTimeout(function () {
+                window.location.href = "client-dashboard.html";
+            }, 2000);
+
+        } else {
+
+            message.textContent =
+                "Registration successful! Please check your email to verify your account, then log in.";
+
+            setTimeout(function () {
+                window.location.href = "login.html";
+            }, 4000);
+
+        }
+
+    } catch (error) {
+
+        console.error("Client registration error:", error);
+
+        message.textContent =
+            "Registration failed: " + error.message;
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Create Client Account";
+
+    }
 });
