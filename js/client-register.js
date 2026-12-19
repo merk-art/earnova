@@ -41,7 +41,13 @@ form.addEventListener("submit", async function (event) {
         return;
     }
 
-    message.textContent = "Client profile created successfully!";
+    message.textContent = "Registration successful! Redirecting...";
 
-    form.reset();
+form.reset();
+
+// Redirect to client dashboard after 2 seconds
+setTimeout(function () {
+    window.location.href = "client-dashboard.html";
+}, 2000);
+
 });
